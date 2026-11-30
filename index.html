@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Data Dragons' Den</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">The Data Den</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#brief">Brief</a>
+    <a href="#round-1">Ideas</a>
+    <a href="#round-2">Pitch prep</a>
+    <a href="#round-3">Pitches</a>
+    <a href="#vote">Vote</a>
+  </nav>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" data-sec>
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="g-pool"><stop offset="0" stop-color="#e9c77e" stop-opacity=".22"/><stop offset="1" stop-color="#e9c77e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="g-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d9a0" stop-opacity=".16"/><stop offset="1" stop-color="#f3d9a0" stop-opacity="0"/></linearGradient>
+      <g id="chair" fill="#1d150f">
+        <path d="M30 46 Q30 0 100 0 Q170 0 170 46 L172 200 L28 200 Z"/>
+        <path d="M10 92 Q4 60 34 58 L34 214 L14 214 Z M190 92 Q196 60 166 58 L166 214 L186 214 Z"/>
+        <rect x="0" y="170" width="40" height="92" rx="16"/>
+        <rect x="160" y="170" width="40" height="92" rx="16"/>
+        <rect x="20" y="192" width="160" height="76" rx="10"/>
+        <rect x="34" y="262" width="10" height="38" rx="3"/><rect x="156" y="262" width="10" height="38" rx="3"/>
+        <path d="M30 46 Q30 0 100 0 Q170 0 170 46" fill="none" stroke="#d6ad5c" stroke-opacity=".35" stroke-width="1.5"/>
+      </g>
+    </defs>
+    <g id="beams"></g>
+    <g id="pools"></g>
+    <g id="chairs"></g>
+  </svg>
+
+  <div class="hero-copy">
+    <p class="hero-pre">Data Science innovation session</p>
+    <h1>Welcome to the Dragons' Den</h1>
+    <p class="lede">Form a team, find a problem worth solving, and pitch the Dragons for investment.</p>
+    <a class="btn gold" href="#brief">Enter the Den</a>
+  </div>
+  <p class="keyhint" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> sections &nbsp; <kbd>F</kbd> full screen</p>
+</section>
+
+<!-- BRIEF + FORMAT -->
+<section class="band" id="brief" data-sec>
+  <div class="wrap">
+    <div class="two rv">
+      <h2>The best ideas for this team will come from this team</h2>
+      <ul class="criteria">
+        <li><b>A real pain</b><span>A problem that happens often, to real people.</span></li>
+        <li><b>Buildable</b><span>Something we could start this quarter.</span></li>
+        <li><b>Measurable</b><span>A return you can put a number on.</span></li>
+        <li><b>Bold</b><span>There's an award for the most creative idea.</span></li>
+      </ul>
+    </div>
+    <div class="tl rv">
+      <a href="#round-1" class="seg"><span class="mins">10 min</span><b>Idea generation</b></a>
+      <a href="#round-2" class="seg"><span class="mins">15 min</span><b>Create your pitch</b></a>
+      <a href="#round-3" class="seg"><span class="mins">10 min</span><b>Face the Dragons</b></a>
+      <a href="#vote" class="seg"><span class="mins">Finale</span><b>The vote</b></a>
+    </div>
+  </div>
+</section>
+
+<!-- ROUND 1 -->
+<section class="band round" id="round-1" data-sec>
+  <div class="wrap rgrid">
+    <div class="rmain">
+      <header class="rhead rv">
+        <p class="rlabel">Round one · 10 minutes</p>
+        <h2>Idea generation</h2>
+        <p class="rlede">Split into groups of 4 or 5. Come up with something we could build to improve how we work. Go wide first, then pick one.</p>
+      </header>
+      <div class="themes rv" id="themes"></div>
+    </div>
+    <aside class="rside">
+      <div class="timer" data-min="10">
+        <div class="dial">
+          <svg class="ring" viewBox="0 0 220 220" aria-hidden="true"><circle class="track" cx="110" cy="110" r="104"/><circle class="arc" cx="110" cy="110" r="104"/></svg>
+          <div class="readout"><span class="time">10:00</span><span class="state">Ready</span></div>
+        </div>
+        <div class="tctrl">
+          <button class="btn gold" data-act="toggle">Start</button>
+          <button class="btn ghost" data-act="add">+1 min</button>
+          <button class="btn ghost" data-act="reset">Reset</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ROUND 2 -->
+<section class="band round" id="round-2" data-sec>
+  <div class="wrap rgrid">
+    <div class="rmain">
+      <header class="rhead rv">
+        <p class="rlabel">Round two · 15 minutes</p>
+        <h2>Create your pitch</h2>
+        <p class="rlede">Turn your idea into a case for investment. Answer these six questions.</p>
+      </header>
+      <ol class="canvas rv" id="canvas"></ol>
+    </div>
+    <aside class="rside">
+      <div class="timer" data-min="15">
+        <div class="dial">
+          <svg class="ring" viewBox="0 0 220 220" aria-hidden="true"><circle class="track" cx="110" cy="110" r="104"/><circle class="arc" cx="110" cy="110" r="104"/></svg>
+          <div class="readout"><span class="time">15:00</span><span class="state">Ready</span></div>
+        </div>
+        <div class="tctrl">
+          <button class="btn gold" data-act="toggle">Start</button>
+          <button class="btn ghost" data-act="add">+1 min</button>
+          <button class="btn ghost" data-act="reset">Reset</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ROUND 3 -->
+<section class="band round" id="round-3" data-sec>
+  <div class="wrap rgrid">
+    <div class="rmain">
+      <header class="rhead rv">
+        <p class="rlabel">Round three · 10 minutes</p>
+        <h2>Face the Dragons</h2>
+        <p class="rlede">One team at a time steps into the Den.</p>
+      </header>
+      <ol class="order rv">
+        <li><span class="o-t">2 min</span><b>The pitch</b><p>Start with the pain, land the number, end with the ask.</p></li>
+        <li><span class="o-t">1 min</span><b>The grilling</b><p>The Dragons probe cost, risk and whether it would get used.</p></li>
+        <li><span class="o-t">10 sec</span><b>The verdict</b><p>"I'm in" or "I'm out".</p></li>
+      </ol>
+    </div>
+    <aside class="rside">
+      <div class="timer" data-min="2">
+        <div class="chips" role="group" aria-label="Clock length">
+          <button class="chip on" data-set="2">Pitch</button>
+          <button class="chip" data-set="1">Q&amp;A</button>
+          <button class="chip" data-set="10">Round</button>
+        </div>
+        <div class="dial">
+          <svg class="ring" viewBox="0 0 220 220" aria-hidden="true"><circle class="track" cx="110" cy="110" r="104"/><circle class="arc" cx="110" cy="110" r="104"/></svg>
+          <div class="readout"><span class="time">2:00</span><span class="state">Ready</span></div>
+        </div>
+        <div class="tctrl">
+          <button class="btn gold" data-act="toggle">Start</button>
+          <button class="btn ghost" data-act="add">+1 min</button>
+          <button class="btn ghost" data-act="reset">Reset</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- VOTE -->
+<section class="band" id="vote" data-sec>
+  <div class="wrap">
+    <header class="rhead rv">
+      <p class="rlabel">The finale</p>
+      <h2>Time to vote</h2>
+      <p class="rlede">Connect the voting form and its responses spreadsheet to open the vote.</p>
+    </header>
+
+    <!-- Google Form mode: phones vote in a form, this page reads the responses sheet -->
+    <div id="sheet" hidden>
+      <div class="host">
+        <div class="qr" id="s-qr" aria-label="QR code linking to the voting form"></div>
+        <div>
+          <p class="host-t">Scan the code or open the link to vote</p>
+          <p class="s-link" id="s-url"></p>
+          <p class="note">Sign in with your Google account. One vote per person.</p>
+        </div>
+        <div class="host-ctrl">
+          <a class="btn gold" id="s-open" href="#" target="_blank" rel="noopener" hidden>Open voting form</a>
+          <button class="btn ghost" id="s-refresh">Refresh now</button>
+          <button class="btn ghost" id="s-disconnect">Disconnect</button>
+        </div>
+      </div>
+      <div class="results">
+        <div class="res-head">
+          <h3>Live results</h3>
+          <span><span id="s-voters">Waiting for votes</span> · <span id="s-time">Not updated yet</span></span>
+        </div>
+        <div class="lrow lhead"><span>Team</span><span>Best overall</span><span>Most creative</span><span></span></div>
+        <div id="s-rows"></div>
+        <p class="note" id="s-note" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="connect" id="connect">
+      <h3>Connect the voting form</h3>
+      <div class="connect-body">
+        <ol class="connect-steps">
+          <li>Create a Google Form with two required multiple-choice questions named <b>Best overall</b> and <b>Most creative</b>, with your team names as the options.</li>
+          <li>In the form's <b>Settings</b>, turn on <b>Limit to 1 response</b> so each Google account votes once.</li>
+          <li>In the form's <b>Responses</b> tab, choose <b>Link to Sheets</b> to create a responses spreadsheet.</li>
+          <li>In that spreadsheet, click <b>Share</b> and set general access to <b>Anyone with the link: Viewer</b>.</li>
+          <li>To show every team at 0 before voting starts, open <b>Extensions → Apps Script</b> in the spreadsheet, paste in <b>form-sync.gs</b>, and run <b>installTrigger</b> once.</li>
+          <li>Paste both links here and connect. Votes appear within a few seconds.</li>
+        </ol>
+        <form id="connect-form" class="connect-form" novalidate>
+          <label for="f-form">Form link, for the QR code</label>
+          <input id="f-form" type="url" inputmode="url" placeholder="https://forms.gle/…" autocomplete="off">
+          <label for="f-sheet">Responses spreadsheet link</label>
+          <input id="f-sheet" type="url" inputmode="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off">
+          <button class="btn gold" type="submit">Connect</button>
+          <p class="note" id="connect-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="awards" id="awards" hidden>
+      <article class="award rv" data-award="overall">
+        <h3>Best overall idea</h3>
+        <p class="winner"><span class="sealed">Sealed</span><span class="name"></span></p>
+        <button class="btn gold reveal">Reveal the winner</button>
+      </article>
+      <article class="award rv" data-award="creative">
+        <h3>Most creative idea</h3>
+        <p class="winner"><span class="sealed">Sealed</span><span class="name"></span></p>
+        <button class="btn gold reveal">Reveal the winner</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="band close" id="close" data-sec>
+  <div class="wrap">
+    <h2 class="imin rv">"I'm in."</h2>
+    <p class="lede rv">Thank you, Dragons.</p>
+  </div>
+</section>
+
+<div class="shower" id="shower" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

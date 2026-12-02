@@ -396,6 +396,37 @@
         else document.documentElement.requestFullscreen?.().catch(() => {});
       } catch (err) { /* fullscreen unavailable */ }
     }
+    else if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggleMusic(); }
+  });
+
+  /* ---------------- Intro music ---------------- */
+  // Tries to start on load. Browsers usually block that until the first click or key press,
+  // so in that case it starts on the first interaction instead, unless you've already used the button.
+  const music = $('#music'), musicBtn = $('#music-btn');
+  let musicTouched = false;
+  const syncMusic = () => {
+    const on = !music.paused;
+    musicBtn.classList.toggle('on', on);
+    musicBtn.setAttribute('aria-pressed', on);
+    musicBtn.title = `${on ? 'Pause' : 'Play'} music (M)`;
+  };
+  const toggleMusic = () => {
+    musicTouched = true;
+    if (music.paused) music.play().catch(() => {}); else music.pause();
+  };
+  ['play', 'pause', 'ended'].forEach(ev => music.addEventListener(ev, syncMusic));
+  musicBtn.addEventListener('click', toggleMusic);
+  const firstGesture = e => {
+    removeEventListener('pointerdown', firstGesture, true);
+    removeEventListener('keydown', firstGesture, true);
+    if (musicTouched || !music.paused) return;
+    if (e.type === 'keydown' && (e.key === 'm' || e.key === 'M')) return; // the M handler deals with it
+    if (e.type === 'pointerdown' && e.target.closest('#music-btn')) return;
+    music.play().catch(() => {});
+  };
+  music.play().then(syncMusic).catch(() => {
+    addEventListener('pointerdown', firstGesture, true);
+    addEventListener('keydown', firstGesture, true);
   });
 
   /* ---------------- Sound ---------------- */

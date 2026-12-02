@@ -418,3 +418,21 @@ kbd{font:600 12px var(--text);border:1px solid var(--line);border-radius:4px;pad
 @media(max-width:920px){
   .vote-grid{grid-template-columns:1fr}
 }
+
+/* intro music toggle (in the nav) */
+.music-btn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--mute);font:600 13px var(--text);cursor:pointer;transition:border-color .2s,color .2s}
+.music-btn:hover{border-color:var(--gold);color:var(--ink)}
+.music-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.music-btn svg{fill:var(--gold)}
+.music-btn .i-pause,.music-btn .music-eq{display:none}
+.music-btn.on{border-color:var(--gold);color:var(--ink)}
+.music-btn.on .i-play{display:none}
+.music-btn.on .i-pause{display:block}
+.music-btn.on .music-eq{display:inline-flex}
+.music-eq{align-items:flex-end;gap:2px;height:12px}
+.music-eq i{width:2px;height:100%;background:var(--gold);border-radius:1px;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+.music-eq i:nth-child(2){animation-delay:-.4s}
+.music-eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.music-eq i{animation:none;transform:scaleY(.6)}}
+@media(max-width:820px){.music-btn{padding:8px 11px}.music-label,.music-btn .music-eq{display:none!important}}

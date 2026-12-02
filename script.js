@@ -97,9 +97,9 @@
         <g transform="translate(34 -110)">
         <g fill="${c.dk}" opacity=".45" transform="translate(2.5 3)"><ellipse cx="100" cy="200" rx="14" ry="15"/><circle cx="100" cy="174" r="12.5"/></g>
         <g class="baby-tail">
-          <path d="M92 210 C84 218 72 216 73 205" stroke="${c.dk}" stroke-width="6.2" fill="none" stroke-linecap="round"/>
-          <path d="M92 210 C84 218 72 216 73 205" stroke="${BABY.body}" stroke-width="3.8" fill="none" stroke-linecap="round"/>
-          <path d="M73 197 l-5 8 l5 -2 l5 2 z" fill="${BABY.dk}" stroke="${c.dk}" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M107 211 C116 222 131 224 134 213" stroke="${c.dk}" stroke-width="6.2" fill="none" stroke-linecap="round"/>
+          <path d="M107 211 C116 222 131 224 134 213" stroke="${BABY.body}" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+          <path d="M134 205 l-5 8 l5 -2 l5 2 z" fill="${BABY.dk}" stroke="${c.dk}" stroke-width="1" stroke-linejoin="round"/>
         </g>
         ${mirror(`<path d="M90 186 l-10 -9 l2 11 z" fill="${BABY.dk}" stroke="${c.dk}" stroke-width="1" stroke-linejoin="round"/>`)}
         <ellipse cx="100" cy="200" rx="14" ry="15" fill="${BABY.body}" stroke="${c.dk}" stroke-width="1.6"/>

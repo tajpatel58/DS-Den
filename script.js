@@ -433,7 +433,6 @@
           <span class="lname"></span>
           <div class="tally" data-k="ov" data-l="Best overall"><div class="bar"><i></i></div><b>0</b></div>
           <div class="tally" data-k="cr" data-l="Most creative"><div class="bar"><i></i></div><b>0</b></div>
-          <span></span>
         </div>`).join('');
     }
     liveStandings = list;

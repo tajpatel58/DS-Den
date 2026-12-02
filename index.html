@@ -271,29 +271,43 @@
     </header>
 
     <!-- Google Form mode: phones vote in a form, this page reads the responses sheet -->
-    <div id="sheet" hidden>
-      <div class="host">
-        <div class="qr" id="s-qr" aria-label="QR code linking to the voting form"></div>
-        <div>
-          <p class="host-t">Scan the code or open the link to vote</p>
-          <p class="s-link" id="s-url"></p>
-          <p class="note">Sign in with your Google account. One vote per person.</p>
-        </div>
-        <div class="host-ctrl">
-          <a class="btn gold" id="s-open" href="#" target="_blank" rel="noopener" hidden>Open voting form</a>
-          <button class="btn ghost" id="s-refresh">Refresh now</button>
-          <button class="btn ghost" id="s-disconnect">Disconnect</button>
-        </div>
-      </div>
+    <div id="sheet" class="vote-grid" hidden>
       <div class="results">
         <div class="res-head">
           <h3>Live results</h3>
           <span><span id="s-voters">Waiting for votes</span> · <span id="s-time">Not updated yet</span></span>
         </div>
-        <div class="lrow lhead"><span>Team</span><span>Best overall</span><span>Most creative</span><span></span></div>
+        <div class="lrow lhead"><span>Team</span><span>Best overall</span><span>Most creative</span></div>
         <div id="s-rows"></div>
         <p class="note" id="s-note" aria-live="polite"></p>
       </div>
+      <aside class="vote-side">
+        <div class="host">
+          <div class="qr" id="s-qr" aria-label="QR code linking to the voting form"></div>
+          <div>
+            <p class="host-t">Scan the code or open the link to vote</p>
+            <p class="s-link" id="s-url"></p>
+            <p class="note">Sign in with Google. One vote per person.</p>
+          </div>
+          <div class="host-ctrl">
+            <a class="btn gold" id="s-open" href="#" target="_blank" rel="noopener" hidden>Open voting form</a>
+            <button class="btn ghost" id="s-refresh">Refresh now</button>
+            <button class="btn ghost" id="s-disconnect">Disconnect</button>
+          </div>
+        </div>
+        <div class="awards" id="awards" hidden>
+          <article class="award" data-award="overall">
+            <h3>Best overall idea</h3>
+            <p class="winner"><span class="sealed">Sealed</span><span class="name"></span></p>
+            <button class="btn gold reveal">Reveal the winner</button>
+          </article>
+          <article class="award" data-award="creative">
+            <h3>Most creative idea</h3>
+            <p class="winner"><span class="sealed">Sealed</span><span class="name"></span></p>
+            <button class="btn gold reveal">Reveal the winner</button>
+          </article>
+        </div>
+      </aside>
     </div>
 
     <div class="connect" id="connect">
@@ -316,19 +330,6 @@
           <p class="note" id="connect-msg" aria-live="polite"></p>
         </form>
       </div>
-    </div>
-
-    <div class="awards" id="awards" hidden>
-      <article class="award rv" data-award="overall">
-        <h3>Best overall idea</h3>
-        <p class="winner"><span class="sealed">Sealed</span><span class="name"></span></p>
-        <button class="btn gold reveal">Reveal the winner</button>
-      </article>
-      <article class="award rv" data-award="creative">
-        <h3>Most creative idea</h3>
-        <p class="winner"><span class="sealed">Sealed</span><span class="name"></span></p>
-        <button class="btn gold reveal">Reveal the winner</button>
-      </article>
     </div>
   </div>
 </section>

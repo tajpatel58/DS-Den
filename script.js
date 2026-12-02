@@ -76,27 +76,53 @@
   // Eyes sit at (88,24) and (112,24); the mouth goes under the nostrils (y≈60).
   // `body` is drawn over the torso and lap, `hat` on top of the head.
   const EYE = '#ffd36a', PUPIL = '#1a0f05', MOUTH = '#2a0f08';
+  const BABY = { body: '#5fae80', dk: '#3f8560', belly: '#dcefcf' };   // Vanshita's daughter: a lighter, minty hide so she stands out from mum
   const FACES = [
-    // Vanshita, new parent: eye bags for days, gazing lovingly at the baby dragon on her lap.
+    // Vanshita, proud parent: beaming at her little artist, who sits on her shoulder painting a rainbow on the chair.
     c => ({
-      brows: mirror(`<path d="M78 15 Q86 9 95 12" stroke="${c.dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
-      eyes: mirror(`<ellipse cx="88" cy="25" rx="6.5" ry="4.4" fill="${EYE}"/><ellipse cx="88" cy="27" rx="1.6" ry="2.4" fill="${PUPIL}"/>
-        <path d="M81.5 24 A6.5 4.4 0 0 1 94.5 24 Z" fill="${c.body}"/>
-        <path d="M81.5 24 L94.5 24" stroke="${c.dk}" stroke-width="1.6" stroke-linecap="round"/>`),
-      mouth: `${mirror(`<path d="M82 31 Q88 35 94 31 M83 34 Q88 37.5 93 34" stroke="${c.dk}" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>`)}
-        <path d="M87 57 Q100 67 113 57" stroke="${MOUTH}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+      brows: mirror(`<path d="M78 12 Q86 5 95 9" stroke="${c.dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
+      eyes: `<ellipse cx="88" cy="24" rx="6.5" ry="5" fill="${EYE}"/><ellipse cx="91.5" cy="25.5" rx="1.7" ry="3.4" fill="${PUPIL}"/>
+        <ellipse cx="112" cy="24" rx="6.5" ry="5" fill="${EYE}"/><ellipse cx="115.5" cy="25.5" rx="1.7" ry="3.4" fill="${PUPIL}"/>
+        <circle cx="86.4" cy="22.4" r="1.1" fill="#fff" opacity=".85"/><circle cx="110.4" cy="22.4" r="1.1" fill="#fff" opacity=".85"/>`,
+      mouth: `<path d="M87 55 Q100 69 113 55 Q100 60 87 55 Z" fill="${MOUTH}"/>
+        <path d="M94 61.5 Q100 65 106 61.5 Q100 63 94 61.5 Z" fill="#c8545a"/>
+        <ellipse cx="121" cy="43" rx="3.2" ry="2.4" fill="#5aa9e6" transform="rotate(-20 121 43)"/>
+        <circle cx="79" cy="46" r="1.8" fill="#f2c94c"/><circle cx="82.5" cy="48.5" r="1.1" fill="#e85d5d"/>`,
       body: `
-        <path d="M84 196 Q100 178 116 196" fill="${c.dk}" opacity=".35"/>
-        ${mirror(`<path d="M90 186 l-9 -8 l2 10 z" fill="${c.dk}"/>`)}
-        <ellipse cx="100" cy="200" rx="14" ry="15" fill="${c.body}"/>
-        <ellipse cx="100" cy="203" rx="8" ry="10" fill="${c.belly}"/>
-        <path d="M89 188 Q100 196 111 188 L108 198 Q100 202 92 198 Z" fill="#fff4f0" stroke="#e7b3c0" stroke-width="1"/>
+        <g class="paint">
+          <path pathLength="1" d="M146 58 A12 12 0 0 1 170 58" stroke="#e85d5d" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path pathLength="1" d="M149 58 A9 9 0 0 1 167 58" stroke="#f2c94c" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path pathLength="1" d="M152 58 A6 6 0 0 1 164 58" stroke="#5aa9e6" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(34 -110)">
+        <g fill="${c.dk}" opacity=".45" transform="translate(2.5 3)"><ellipse cx="100" cy="200" rx="14" ry="15"/><circle cx="100" cy="174" r="12.5"/></g>
+        <g class="baby-tail">
+          <path d="M92 210 C84 218 72 216 73 205" stroke="${c.dk}" stroke-width="6.2" fill="none" stroke-linecap="round"/>
+          <path d="M92 210 C84 218 72 216 73 205" stroke="${BABY.body}" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+          <path d="M73 197 l-5 8 l5 -2 l5 2 z" fill="${BABY.dk}" stroke="${c.dk}" stroke-width="1" stroke-linejoin="round"/>
+        </g>
+        ${mirror(`<path d="M90 186 l-10 -9 l2 11 z" fill="${BABY.dk}" stroke="${c.dk}" stroke-width="1" stroke-linejoin="round"/>`)}
+        <ellipse cx="100" cy="200" rx="14" ry="15" fill="${BABY.body}" stroke="${c.dk}" stroke-width="1.6"/>
+        <ellipse cx="100" cy="203" rx="8" ry="10" fill="${BABY.belly}"/>
+        <circle cx="96" cy="206" r="1.6" fill="#e85d5d"/><circle cx="104" cy="199" r="1.3" fill="#5aa9e6"/>
+        ${mirror(`<rect x="89" y="208" width="7.5" height="10" rx="3.5" fill="${BABY.body}" stroke="${c.dk}" stroke-width="1.4"/>
+          <ellipse cx="92" cy="219" rx="5" ry="3.2" fill="${BABY.dk}" stroke="${c.dk}" stroke-width="1.2"/>
+          <path d="M88.6 221 l1 2.4 l1 -2.4 z M92 221.6 l1 2.4 l1 -2.4 z" fill="#efe8dc"/>`)}
         ${mirror(`<path d="M92 166 l-3 -6 l6 3 z" fill="url(#g-brass)"/>`)}
-        <circle cx="100" cy="174" r="12.5" fill="${c.body}"/>
-        <ellipse cx="100" cy="180" rx="7" ry="5" fill="${c.belly}"/>
-        ${mirror(`<circle cx="95" cy="172" r="3.6" fill="${EYE}"/><circle cx="95.4" cy="172.4" r="2" fill="${PUPIL}"/><circle cx="94.4" cy="171.2" r=".8" fill="#fff"/>`)}
-        <circle cx="100" cy="182" r="3.4" fill="#8fd0e8" stroke="#4d9ab8" stroke-width="1"/>
-        <circle cx="100" cy="182" r="1.3" fill="#4d9ab8"/>`
+        <circle cx="100" cy="174" r="12.5" fill="${BABY.body}" stroke="${c.dk}" stroke-width="1.6"/>
+        <ellipse cx="100" cy="180" rx="7" ry="5" fill="${BABY.belly}"/>
+        ${mirror(`<circle cx="95" cy="172" r="3.6" fill="${EYE}"/><circle cx="95.4" cy="171" r="2" fill="${PUPIL}"/><circle cx="94.4" cy="170.2" r=".8" fill="#fff"/>`)}
+        <path d="M96 181 Q100 186 104 181 Z" fill="${MOUTH}"/>
+        <circle cx="91" cy="179" r="1.7" fill="#f2c94c"/>
+        <g class="brush">
+          <path d="M110 194 L118 185" stroke="${c.dk}" stroke-width="7.4" stroke-linecap="round"/>
+          <path d="M110 194 L118 185" stroke="${BABY.body}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M118.5 186 L124 166" stroke="#b5824a" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M122.6 166.4 L125.6 167.2 L126.4 163.3 L123.6 162.5 Z" fill="#c9c4ba"/>
+          <path d="M123.6 162.5 Q126.6 156 126.4 163.3 Z" fill="#e85d5d"/>
+          <circle cx="118.5" cy="186" r="3" fill="${BABY.body}" stroke="${c.dk}" stroke-width="1.2"/>
+        </g>
+        </g>`
     }),
     // Taj, the unimpressed (and newly married): heavy lids, flat mouth, blowing a bubble of gum.
     c => ({

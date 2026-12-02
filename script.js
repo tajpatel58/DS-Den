@@ -331,6 +331,13 @@
   const sections = $$('[data-sec]');
   const links = $$('.links a');
   const bar = $('#progress');
+  // Phone nav: the links fold into a dropdown behind a button showing the current section.
+  const nav = $('.nav'), menuBtn = $('.menu-btn'), menuCur = $('.menu-cur');
+  const setMenu = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  links.forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   const currentIndex = () => {
     const y = scrollY + innerHeight * 0.35;
     let idx = 0;
@@ -343,6 +350,8 @@
     let id = sections[currentIndex()].id;
     if (id === 'close') id = 'vote';
     links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    const on = links.find(a => a.classList.contains('on'));
+    menuCur.textContent = on ? on.textContent : 'Menu';
   };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);

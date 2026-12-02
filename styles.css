@@ -43,15 +43,40 @@ kbd{font:600 12px var(--text);border:1px solid var(--line);border-radius:4px;pad
 .scene{position:absolute;inset:0;width:100%;height:100%}
 .seat{opacity:0;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) forwards}
 .beam{opacity:0;animation:fadein 2.4s ease forwards}
+.beam,.pool,.plaque{pointer-events:none}
+.pool{opacity:.8;transition:opacity .4s}
+.lift{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dragon:hover .lift{transform:translateY(-10px)}
+.dragon:hover .pool{opacity:1}
+.head{animation:bob 4s ease-in-out infinite alternate}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+.tilt{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dragon:hover .tilt{transform:rotate(-7deg)}
+.puff{opacity:0;transform-box:fill-box;transform-origin:center}
+.dragon:hover .puff{animation:puff 1.4s ease-out infinite}
+.dragon:hover .puff.p2{animation-delay:.5s}
+@keyframes bob{to{transform:translateY(2.5px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes puff{0%{opacity:.55;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(0,-34px) scale(2.2)}}
+.plaque{opacity:0;animation:fadein .9s ease var(--d,1.5s) forwards}
+.pl-shine{animation:glint 1.6s ease var(--d,1.5s) both}
+@keyframes glint{0%{opacity:0}35%{opacity:1}100%{opacity:.5}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes fadein{to{opacity:1}}
-.hero-copy{position:relative;z-index:2;text-align:center;max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + clamp(120px,18vh,190px)) var(--gr) 0 var(--gl)}
+.hero-copy{position:relative;z-index:2;text-align:center;max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + clamp(96px,13vh,150px)) var(--gr) 0 var(--gl)}
 .hero-pre{color:var(--gold);font-size:15px;margin-bottom:20px}
 .hero h1{font-size:clamp(44px,7vw,96px);animation:up 1s .1s both}
 .lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:560px;margin:22px auto 34px}
 .hero .lede,.hero .btn,.hero-pre{animation:up 1s .3s both}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.keyhint{position:absolute;z-index:2;right:var(--gr);bottom:calc(20px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--mute)}
+@media(max-height:820px) and (min-width:601px){
+  .hero-copy{padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+  .hero-pre{margin-bottom:10px}
+  .hero h1{font-size:clamp(40px,min(7vw,10vh),96px)}
+  .hero .lede{margin:14px auto 22px}
+}
+.keyhint{margin-top:16px;font-size:13px;color:var(--mute);animation:up 1s .5s both}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -270,6 +295,6 @@ kbd{font:600 12px var(--text);border:1px solid var(--line);border-radius:4px;pad
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .seat,.beam{opacity:1}
+  .seat,.beam,.plaque{opacity:1}
   .js .rv{opacity:1;transform:none}
 }

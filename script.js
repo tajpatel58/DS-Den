@@ -29,13 +29,110 @@
   $('#canvas').innerHTML = CANVAS.map(([h, p]) => `<li><b>${h}</b><p>${p}</p></li>`).join('');
 
   /* ---------------- Hero scene ---------------- */
-  const CX = [240, 520, 800, 1080, 1360];
-  const fill = (id, html) => { const g = document.getElementById(id); if (g) g.innerHTML = html; };
-  fill('beams', CX.map((x, i) =>
-    `<polygon class="beam" style="animation-delay:${0.2 + i * 0.15}s" points="${x - 18},0 ${x + 18},0 ${x + 210},870 ${x - 210},870" fill="url(#g-beam)"/>`).join(''));
-  fill('pools', CX.map(x => `<ellipse cx="${x}" cy="860" rx="220" ry="34" fill="url(#g-pool)"/>`).join(''));
-  fill('chairs', CX.map((x, i) =>
-    `<g class="seat" style="animation-delay:${0.4 + i * 0.12}s"><use href="#chair" transform="translate(${x - 115} 515) scale(1.15)"/></g>`).join(''));
+  // One chair per Dragon, each with a dragon in it and a brass desk nameplate in front.
+  const DRAGONS = ['Vanshita', 'Taj', 'Greg'];
+  const HIDES = [
+    { body: '#2f6b4f', dk: '#1b4231', belly: '#a9c99a' },  // emerald
+    { body: '#8a2f22', dk: '#561a12', belly: '#e0a070' },  // crimson
+    { body: '#3c5a8a', dk: '#24385a', belly: '#a9bbdb' }   // sapphire
+  ];
+  // Drawn in the chair's own coordinates: back 30–170 wide, seat top at y≈192, floor at y=300.
+  // Left-hand parts are drawn once and mirrored for the right.
+  const mirror = svg => `${svg}<g transform="translate(200 0) scale(-1 1)">${svg}</g>`;
+  const dragonBack = c => mirror(`
+    <path d="M72 96 C44 64 14 22 -20 -16 C-18 20 -28 50 -36 78 C-20 70 -8 78 0 96 C8 86 20 88 30 104 C40 96 54 100 62 114 Z" fill="${c.dk}" stroke="#d6ad5c" stroke-opacity=".45" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M70 98 L-20 -16 M64 104 L-36 78 M66 106 L0 96 M66 110 L30 104" stroke="${c.body}" stroke-width="2" opacity=".8"/>`);
+  const dragonFront = (c, i) => {
+    let belly = '';
+    for (let y = 132; y <= 194; y += 12) belly += `<path d="M${86 - (y - 120) / 12} ${y} Q100 ${y + 4} ${114 + (y - 120) / 12} ${y}" stroke="${c.dk}" stroke-width="1.5" fill="none" opacity=".35"/>`;
+    const claws = (x, y) => [0, 1, 2].map(k => `<path d="M${x + k * 9} ${y} l3 7 l3 -7 z" fill="#efe8dc"/>`).join('');
+    return `
+    <path d="M134 196 C168 200 196 214 192 246 C190 266 176 276 186 292" fill="none" stroke="${c.body}" stroke-width="12" stroke-linecap="round"/>
+    <path d="M186 288 l-14 6 l15 11 l9 -18 z" fill="${c.dk}"/>
+    <path d="M64 204 C56 150 62 104 100 92 C138 104 144 150 136 204 Z" fill="${c.body}"/>
+    <path d="M82 202 C78 160 84 122 100 114 C116 122 122 160 118 202 Z" fill="${c.belly}" opacity=".9"/>
+    ${belly}
+    ${mirror(`
+      <path d="M58 222 L55 262 L90 262 L88 222 Z" fill="${c.dk}"/>
+      ${claws(58, 262)}
+      <ellipse cx="74" cy="212" rx="27" ry="17" fill="${c.body}"/>
+      <path d="M74 110 C54 120 36 140 26 170" fill="none" stroke="${c.body}" stroke-width="15" stroke-linecap="round"/>
+      <circle cx="24" cy="174" r="9" fill="${c.body}"/>
+      ${claws(14, 178)}`)}
+    <path d="M86 98 L91 50 L109 50 L114 98 Z" fill="${c.body}"/>
+    <g class="tilt"><g class="head" style="animation-delay:${-i * 1.3}s">
+      ${mirror(`
+        <path d="M80 6 C74 -12 62 -24 48 -30 C60 -16 64 -2 69 12 Z" fill="url(#g-brass)"/>
+        <path d="M69 24 l-18 -5 l11 13 z" fill="${c.dk}"/>`)}
+      <path d="M68 26 Q68 -6 100 -8 Q132 -6 132 26 Q130 52 116 60 L84 60 Q70 52 68 26 Z" fill="${c.body}"/>
+      <path d="M80 40 Q100 34 120 40 Q122 62 100 66 Q78 62 80 40 Z" fill="${c.belly}" opacity=".85"/>
+      <ellipse cx="93" cy="52" rx="2.4" ry="1.7" fill="${c.dk}"/><ellipse cx="107" cy="52" rx="2.4" ry="1.7" fill="${c.dk}"/>
+      <circle class="puff" cx="93" cy="46" r="4" fill="#c9bfae"/><circle class="puff p2" cx="107" cy="46" r="4" fill="#c9bfae"/>
+      ${mirror(`<path d="M77 13 L95 19" stroke="${c.dk}" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="88" cy="24" r="13" fill="url(#g-eyeglow)"/>`)}
+      <g class="eyes" style="animation-delay:${1.2 + i * 1.7}s">
+        ${mirror(`<ellipse cx="88" cy="24" rx="6.5" ry="4.6" fill="#ffd36a"/><ellipse cx="88" cy="24" rx="1.6" ry="4" fill="#1a0f05"/>`)}
+      </g>
+    </g></g>`;
+  };
+  const sceneSvg = $('.scene');
+  const dragonsEl = $('#dragons');
+  dragonsEl.innerHTML = DRAGONS.map((name, i) => `
+    <g class="dragon">
+      <polygon class="beam" style="animation-delay:${0.2 + i * 0.2}s" fill="url(#g-beam)"/>
+      <ellipse class="pool" cy="862" fill="url(#g-pool)"/>
+      <g class="seat" style="animation-delay:${0.4 + i * 0.15}s"><g class="place"><g class="lift">${dragonBack(HIDES[i % HIDES.length])}<use href="#chair"/>${dragonFront(HIDES[i % HIDES.length], i)}</g></g></g>
+      <g class="plaque" style="--d:${1.5 + i * 0.45}s">
+        <ellipse class="pl-shadow" fill="#000" opacity=".55"/>
+        <rect class="pl-face" rx="3" fill="url(#g-brass)" stroke="#6e4f1c" stroke-width="1"/>
+        <rect class="pl-shine" height="2" fill="#fff6dc" opacity=".55"/>
+        <text text-anchor="middle" fill="#2a1a08" font-family="Playfair Display, Georgia, serif" font-weight="700"></text>
+      </g>
+    </g>`).join('');
+  $$('.plaque text', dragonsEl).forEach((t, i) => { t.textContent = DRAGONS[i]; });
+
+  // Space the chairs to the visible part of the scene, so all three fit on a phone too.
+  const layoutScene = () => {
+    const r = sceneSvg.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const s = Math.max(r.width / 1600, r.height / 900);   // "slice" scale
+    const visibleW = Math.min(1600, r.width / s);
+    const gap = Math.min(340, visibleW / 3.1);
+    // Keep the chair tops below the title block: convert its bottom edge to scene units.
+    const copy = $('.hero-copy').getBoundingClientRect();
+    const sceneTop = 900 - r.height / s;                  // scene is anchored to the bottom
+    const copyBottom = sceneTop + (copy.bottom - r.top) / s;
+    const roomH = Math.max(130, 860 - copyBottom - 20);  // chair + dragon is ~332 units tall (horns at y≈-32)
+    const sc = Math.min(1, (gap * 0.92) / 276, roomH / 332); // and ~276 wide with wings
+    const plW = Math.min(190, gap * 0.92);
+    const font = Math.min(28, plW / 6.2);
+    const plH = font * 1.7;
+    $$('.dragon', dragonsEl).forEach((g, i) => {
+      const cx = 800 + (i - 1) * gap;
+      const spread = gap * 0.62;
+      g.querySelector('.beam').setAttribute('points', `${cx - 16},0 ${cx + 16},0 ${cx + spread},870 ${cx - spread},870`);
+      const pool = g.querySelector('.pool');
+      pool.setAttribute('cx', cx); pool.setAttribute('rx', gap * 0.62); pool.setAttribute('ry', 30);
+      g.querySelector('.place').setAttribute('transform', `translate(${cx - 100 * sc} ${860 - 300 * sc}) scale(${sc})`);
+      const plY = 878 - plH; // plate sits on the floor in front of the chair
+      const pl = g.querySelector('.plaque');
+      pl.setAttribute('transform', `translate(${cx} ${plY})`);
+      const sh = pl.querySelector('.pl-shadow');
+      sh.setAttribute('cx', 0); sh.setAttribute('cy', plH + 2); sh.setAttribute('rx', plW * 0.58); sh.setAttribute('ry', 5);
+      const face = pl.querySelector('.pl-face');
+      face.setAttribute('x', -plW / 2); face.setAttribute('y', 0); face.setAttribute('width', plW); face.setAttribute('height', plH);
+      const shine = pl.querySelector('.pl-shine');
+      shine.setAttribute('x', -plW / 2 + 4); shine.setAttribute('y', 2); shine.setAttribute('width', plW - 8);
+      const t = pl.querySelector('text');
+      t.setAttribute('x', 0); t.setAttribute('y', plH / 2 + font * 0.36); t.setAttribute('font-size', font.toFixed(1));
+      t.setAttribute('letter-spacing', (font * 0.04).toFixed(2));
+    });
+  };
+  layoutScene();
+  const sceneObs = new ResizeObserver(layoutScene);
+  sceneObs.observe(sceneSvg);
+  sceneObs.observe($('.hero-copy'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutScene);
 
   /* ---------------- Reveal on scroll ---------------- */
   const rvs = $$('.rv');

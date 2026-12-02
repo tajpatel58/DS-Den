@@ -134,6 +134,44 @@
   sceneObs.observe($('.hero-copy'));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutScene);
 
+  /* ---------------- Running order dial ---------------- */
+  const runDial = $('#run-dial');
+  if (runDial) {
+    const ROUNDS = [10, 15, 10], TOTAL = 35, R = 96, C = 2 * Math.PI * R, GAP = 5;
+    let acc = 0, ticks = '';
+    const segs = ROUNDS.map((m, i) => {
+      const len = (m / TOTAL) * C;
+      const el = `<circle class="run-seg" data-i="${i}" cx="120" cy="120" r="${R}" fill="none" stroke-width="22" style="--c:var(--c${i});--len:${(len - GAP).toFixed(1)};--off:${(-acc).toFixed(1)};transition-delay:${0.3 + i * 0.35}s"/>`;
+      acc += len;
+      return el;
+    }).join('');
+    for (let m = 0; m < TOTAL; m++) {
+      const a = (m / TOTAL) * 2 * Math.PI - Math.PI / 2;
+      const major = m === 0 || m === 10 || m === 25;
+      const r1 = 113, r2 = major ? 124 : 118;
+      ticks += `<line class="run-tick${major ? ' major' : ''}" x1="${(120 + r1 * Math.cos(a)).toFixed(1)}" y1="${(120 + r1 * Math.sin(a)).toFixed(1)}" x2="${(120 + r2 * Math.cos(a)).toFixed(1)}" y2="${(120 + r2 * Math.sin(a)).toFixed(1)}"/>`;
+      if (major) {
+        const rl = 134;
+        ticks += `<text class="run-tlabel" text-anchor="middle" dominant-baseline="middle" x="${(120 + rl * Math.cos(a)).toFixed(1)}" y="${(120 + rl * Math.sin(a)).toFixed(1)}">${m}′</text>`;
+      }
+    }
+    runDial.innerHTML = `<circle cx="120" cy="120" r="${R}" fill="none" stroke="rgba(239,232,220,.06)" stroke-width="22"/>
+      <g transform="rotate(-90 120 120)">${segs}</g>${ticks}`;
+
+    // Hovering a row lights up its slice of the ring.
+    const run = $('#run');
+    $$('.run-list li', run).forEach(li => {
+      const on = () => {
+        const seg = runDial.querySelector(`.run-seg[data-i="${li.dataset.i}"]`);
+        if (!seg) return;
+        run.classList.add('hov'); seg.classList.add('hl');
+      };
+      const off = () => { run.classList.remove('hov'); $$('.run-seg', runDial).forEach(s => s.classList.remove('hl')); };
+      li.addEventListener('mouseenter', on); li.addEventListener('mouseleave', off);
+      li.addEventListener('focusin', on); li.addEventListener('focusout', off);
+    });
+  }
+
   /* ---------------- Reveal on scroll ---------------- */
   const rvs = $$('.rv');
   if (reduce || !('IntersectionObserver' in window)) rvs.forEach(e => e.classList.add('in'));

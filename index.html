@@ -7,7 +7,7 @@
 <title>Data Dragons' Den</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,6 +16,7 @@
   <a class="brand" href="#top">The Data Den</a>
   <nav class="links" aria-label="Sections">
     <a href="#brief">Brief</a>
+    <a href="#examples">Examples</a>
     <a href="#running">Running order</a>
     <a href="#round-1">Ideas</a>
     <a href="#round-2">Pitch prep</a>
@@ -45,7 +46,7 @@
     </defs>
     <g id="dragons"></g>
   </svg>
-  <p class="sr-only">Tonight's Dragons: Vanshita, Taj and Greg.</p>
+  <p class="sr-only">Tonight's Dragons: Vanshita, Taj, Greg and Sushmita.</p>
 
   <div class="hero-copy">
     <p class="hero-pre">Data Science innovation session</p>
@@ -74,7 +75,7 @@
       <li class="crit rv">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a8 8 0 0 0-4.6 14.5c.9.7 1.6 1.7 1.6 2.9V23h6v-1.6c0-1.2.7-2.2 1.6-2.9A8 8 0 0 0 16 4z"/><path d="M13 27h6"/><path d="M16 11v5"/></svg>
         <b>Dream up an idea</b>
-        <span>Something we could develop, for internal or external use, that improves some part of our lives.</span>
+        <span>Something we could develop, for internal or external use, that improves some part of our lives. It can be an easy win or something big.</span>
       </li>
       <li class="crit rv">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 4l2.4 7.1L24.5 13.5l-7.1 2.4L15 23l-2.4-7.1-7.1-2.4 7.1-2.4z"/><path d="M25 20l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>
@@ -83,10 +84,24 @@
       </li>
     </ul>
 
-    <div class="track-head rv">
-      <h3 class="brief-sub">Need inspiration? Three pitches to beat</h3>
-      <p>Estimates for fun only</p>
+    <div class="values rv">
+      <p class="values-lead"><b>Easy win or something big, both are welcome.</b> What the Dragons value most:</p>
+      <div class="values-list">
+        <span class="value"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 4l2.4 7.1L24.5 13.5l-7.1 2.4L15 23l-2.4-7.1-7.1-2.4 7.1-2.4z"/><path d="M25 20l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>Creativity</span>
+        <span class="value"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27s-10-6.2-10-13.2A5.8 5.8 0 0 1 16 10a5.8 5.8 0 0 1 10 3.8C26 20.8 16 27 16 27z"/></svg>Benefit to people</span>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section class="band examples" id="examples" data-sec>
+  <div class="wrap">
+    <header class="rhead rv">
+      <p class="rlabel">Need inspiration?</p>
+      <h2>Three pitches to beat</h2>
+      <p class="rlede">A few ideas to get you thinking, from useful to gloriously pointless. Estimates are for fun only.</p>
+    </header>
     <div class="ideas rv">
       <table class="stack">
         <thead>
@@ -138,12 +153,12 @@
         </a></li>
         <li data-i="1"><a href="#round-2">
           <span class="run-t">10–25 min</span>
-          <span class="run-body"><b>Create your pitch</b><span>Answer six questions: the problem, the idea, who benefits, difficulty, the return and the ask.</span></span>
+          <span class="run-body"><b>Create your pitch</b><span>Build your pitch in any format: slides, a vibe-coded website or a doc. Cover the problem, your idea, the benefits and the difficulty.</span></span>
           <span class="run-len">15 min</span>
         </a></li>
         <li data-i="2"><a href="#round-3">
           <span class="run-t">25–35 min</span>
-          <span class="run-body"><b>Face the Dragons</b><span>Each team pitches for 2 minutes, takes a minute of grilling, then hears the verdict.</span></span>
+          <span class="run-body"><b>Face the Dragons</b><span>Each team pitches for 2 minutes, then takes questions from the Dragons and the wider team.</span></span>
           <span class="run-len">10 min</span>
         </a></li>
         <li data-i="3" class="finale"><a href="#vote">
@@ -163,7 +178,7 @@
       <header class="rhead rv">
         <p class="rlabel">Round one · 10 minutes</p>
         <h2>Idea generation</h2>
-        <p class="rlede">Split into groups of 4 or 5. Come up with something we could build to improve how we work. Go wide first, then pick one.</p>
+        <p class="rlede">Split into teams of 4 or 5 and brainstorm like nobody's checking your p-values. Go wide first, then pick the one idea you'd defend in front of three Dragons.</p>
       </header>
       <div class="themes rv" id="themes"></div>
     </div>
@@ -190,7 +205,7 @@
       <header class="rhead rv">
         <p class="rlabel">Round two · 15 minutes</p>
         <h2>Create your pitch</h2>
-        <p class="rlede">Turn your idea into a case for investment. Answer these six questions.</p>
+        <p class="rlede">Present your idea however you see fit: a few slides, a vibe-coded website, a doc, or a napkin sketch. Here are things to consider:</p>
       </header>
       <ol class="canvas rv" id="canvas"></ol>
     </div>
@@ -217,13 +232,13 @@
       <header class="rhead rv">
         <p class="rlabel">Round three · 10 minutes</p>
         <h2>Face the Dragons</h2>
-        <p class="rlede">One team at a time steps into the Den.</p>
+        <p class="rlede">One team at a time steps into the Den. The Dragons have seen a thousand dashboards. Impress them.</p>
       </header>
       <ol class="order rv">
-        <li><span class="o-t">2 min</span><b>The pitch</b><p>Start with the pain, land the number, end with the ask.</p></li>
-        <li><span class="o-t">1 min</span><b>The grilling</b><p>The Dragons probe cost, risk and whether it would get used.</p></li>
-        <li><span class="o-t">10 sec</span><b>The verdict</b><p>"I'm in" or "I'm out".</p></li>
+        <li><span class="o-t">2 min</span><b>The pitch</b><p>Start with the pain, land the number, end with the ask. Have fun, and good luck presenting!</p></li>
+        <li><span class="o-t">Q&amp;A</span><b>The grilling</b><p>Take questions from the Dragons and the wider team.</p></li>
       </ol>
+      <p class="order-note rv"><b>Then we vote.</b> Once every team has pitched, we'll vote together as a team.</p>
     </div>
     <aside class="rside">
       <div class="timer" data-min="2">

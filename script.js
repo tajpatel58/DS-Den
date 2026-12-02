@@ -7,34 +7,31 @@
 
   /* ---------------- Content ---------------- */
   const THEMES = [
-    ['Reduce manual effort', 'Auto-generate the weekly report from one command.'],
-    ['Quality control', 'Validation checks on every new data extract.'],
-    ['Client delivery', 'A standard template for every deliverable.'],
-    ['Automation', 'Scheduled retraining with an alert on drift.'],
-    ['AI applications', 'An assistant that answers "have we done this before?"'],
-    ['Collaboration', 'A shared internal package of our best functions.'],
-    ['Knowledge sharing', 'A searchable library of past projects.'],
-    ['Data and tooling', 'A one-command project template with tests and CI.']
+    ['Kill the manual work', 'Automate a daily workflow or some part of your daily interactions.'],
+    ['New product', 'With the data we already have, could we build something clients would want?'],
+    ['Agents', 'An agent that makes life easier?'],
+    ['Onboarding', 'We\'ve had some new joiners. What could we build to make onboarding smoother and less time-consuming?'],
+    ['Just for fun', 'If it makes the team laugh and technically involves data, it counts.']
   ];
   $('#themes').innerHTML = THEMES.map(([t, eg]) => `<div class="theme"><h4>${t}</h4><p>${eg}</p></div>`).join('');
 
   const CANVAS = [
-    ['The problem', 'What hurts today, who feels it, and how often?'],
-    ['The idea', 'What would we build? One sentence.'],
-    ['Who benefits', 'The team, our clients, the wider business?'],
-    ['Difficulty', 'Time, cost and skills: easy, medium or hard?'],
-    ['The return', 'Hours saved, money saved, errors avoided.'],
-    ['The ask', 'What do you need from the Dragons?']
+    ['The problem', 'State the problem. Who does it affect, how much, and how often?'],
+    ['Your idea', 'How would you solve it? Describe it, sketch it, or show it.'],
+    ['Benefits', 'Who benefits, and what\'s the return? Quantify it: hours saved, money, issues avoided.'],
+    ['Difficulty', 'How hard is it to implement, and what do you need from the Dragons?'],
+    ['Questions from the Dragons', 'Be ready for the grilling. The Dragons will poke holes, so know your answers.']
   ];
   $('#canvas').innerHTML = CANVAS.map(([h, p]) => `<li><b>${h}</b><p>${p}</p></li>`).join('');
 
   /* ---------------- Hero scene ---------------- */
   // One chair per Dragon, each with a dragon in it and a brass desk nameplate in front.
-  const DRAGONS = ['Vanshita', 'Taj', 'Greg'];
+  const DRAGONS = ['Vanshita', 'Taj', 'Greg', 'Sushmita'];
   const HIDES = [
     { body: '#2f6b4f', dk: '#1b4231', belly: '#a9c99a' },  // emerald
     { body: '#8a2f22', dk: '#561a12', belly: '#e0a070' },  // crimson
-    { body: '#3c5a8a', dk: '#24385a', belly: '#a9bbdb' }   // sapphire
+    { body: '#3c5a8a', dk: '#24385a', belly: '#a9bbdb' },  // sapphire
+    { body: '#6a3f86', dk: '#43285a', belly: '#cdb0de' }   // amethyst
   ];
   // Drawn in the chair's own coordinates: back 30–170 wide, seat top at y≈192, floor at y=300.
   // Left-hand parts are drawn once and mirrored for the right.
@@ -80,41 +77,47 @@
   dragonsEl.innerHTML = DRAGONS.map((name, i) => `
     <g class="dragon">
       <polygon class="beam" style="animation-delay:${0.2 + i * 0.2}s" fill="url(#g-beam)"/>
-      <ellipse class="pool" cy="862" fill="url(#g-pool)"/>
+      <ellipse class="pool" fill="url(#g-pool)"/>
       <g class="seat" style="animation-delay:${0.4 + i * 0.15}s"><g class="place"><g class="lift">${dragonBack(HIDES[i % HIDES.length])}<use href="#chair"/>${dragonFront(HIDES[i % HIDES.length], i)}</g></g></g>
       <g class="plaque" style="--d:${1.5 + i * 0.45}s">
         <ellipse class="pl-shadow" fill="#000" opacity=".55"/>
         <rect class="pl-face" rx="3" fill="url(#g-brass)" stroke="#6e4f1c" stroke-width="1"/>
         <rect class="pl-shine" height="2" fill="#fff6dc" opacity=".55"/>
-        <text text-anchor="middle" fill="#2a1a08" font-family="Playfair Display, Georgia, serif" font-weight="700"></text>
+        <rect class="pl-inner" rx="1.5" fill="none" stroke="#6e4f1c" stroke-width="1" opacity=".6"/>
+        <path class="pl-orn" fill="#6e4f1c"/>
+        <text class="pl-hi" text-anchor="middle" fill="#fff3d0" opacity=".55" font-family="Cinzel, 'Trajan Pro', Georgia, serif" font-weight="800"></text>
+        <text class="pl-name" text-anchor="middle" fill="#3a2508" font-family="Cinzel, 'Trajan Pro', Georgia, serif" font-weight="800"></text>
       </g>
     </g>`).join('');
-  $$('.plaque text', dragonsEl).forEach((t, i) => { t.textContent = DRAGONS[i]; });
+  $$('.plaque', dragonsEl).forEach((pl, i) => { $$('text', pl).forEach(t => { t.textContent = DRAGONS[i]; }); });
 
-  // Space the chairs to the visible part of the scene, so all three fit on a phone too.
+  // Where the chairs stand, in scene units (the scene is 900 tall). Lower = closer to the bottom edge.
+  const FLOOR = 812;
+  // Space the chairs to the visible part of the scene, so they all fit on a phone too.
   const layoutScene = () => {
     const r = sceneSvg.getBoundingClientRect();
     if (!r.width || !r.height) return;
     const s = Math.max(r.width / 1600, r.height / 900);   // "slice" scale
     const visibleW = Math.min(1600, r.width / s);
-    const gap = Math.min(340, visibleW / 3.1);
+    const n = DRAGONS.length;
+    const gap = Math.min(340, visibleW / (n + 0.1));
     // Keep the chair tops below the title block: convert its bottom edge to scene units.
     const copy = $('.hero-copy').getBoundingClientRect();
     const sceneTop = 900 - r.height / s;                  // scene is anchored to the bottom
     const copyBottom = sceneTop + (copy.bottom - r.top) / s;
-    const roomH = Math.max(130, 860 - copyBottom - 20);  // chair + dragon is ~332 units tall (horns at y≈-32)
+    const roomH = Math.max(130, FLOOR - copyBottom - 20);  // chair + dragon is ~332 units tall (horns at y≈-32)
     const sc = Math.min(1, (gap * 0.92) / 276, roomH / 332); // and ~276 wide with wings
     const plW = Math.min(190, gap * 0.92);
-    const font = Math.min(28, plW / 6.2);
-    const plH = font * 1.7;
+    const font = Math.min(24, plW / 7.6);
+    const plH = font * 2;
     $$('.dragon', dragonsEl).forEach((g, i) => {
-      const cx = 800 + (i - 1) * gap;
+      const cx = 800 + (i - (n - 1) / 2) * gap;
       const spread = gap * 0.62;
-      g.querySelector('.beam').setAttribute('points', `${cx - 16},0 ${cx + 16},0 ${cx + spread},870 ${cx - spread},870`);
+      g.querySelector('.beam').setAttribute('points', `${cx - 16},0 ${cx + 16},0 ${cx + spread},${FLOOR + 10} ${cx - spread},${FLOOR + 10}`);
       const pool = g.querySelector('.pool');
-      pool.setAttribute('cx', cx); pool.setAttribute('rx', gap * 0.62); pool.setAttribute('ry', 30);
-      g.querySelector('.place').setAttribute('transform', `translate(${cx - 100 * sc} ${860 - 300 * sc}) scale(${sc})`);
-      const plY = 878 - plH; // plate sits on the floor in front of the chair
+      pool.setAttribute('cx', cx); pool.setAttribute('cy', FLOOR + 2); pool.setAttribute('rx', gap * 0.62); pool.setAttribute('ry', 30);
+      g.querySelector('.place').setAttribute('transform', `translate(${cx - 100 * sc} ${FLOOR - 300 * sc}) scale(${sc})`);
+      const plY = FLOOR + 18 - plH; // plate sits on the floor in front of the chair
       const pl = g.querySelector('.plaque');
       pl.setAttribute('transform', `translate(${cx} ${plY})`);
       const sh = pl.querySelector('.pl-shadow');
@@ -123,9 +126,24 @@
       face.setAttribute('x', -plW / 2); face.setAttribute('y', 0); face.setAttribute('width', plW); face.setAttribute('height', plH);
       const shine = pl.querySelector('.pl-shine');
       shine.setAttribute('x', -plW / 2 + 4); shine.setAttribute('y', 2); shine.setAttribute('width', plW - 8);
-      const t = pl.querySelector('text');
-      t.setAttribute('x', 0); t.setAttribute('y', plH / 2 + font * 0.36); t.setAttribute('font-size', font.toFixed(1));
-      t.setAttribute('letter-spacing', (font * 0.04).toFixed(2));
+      const inset = Math.max(3, plH * 0.12);
+      const inner = pl.querySelector('.pl-inner');
+      inner.setAttribute('x', -plW / 2 + inset); inner.setAttribute('y', inset);
+      inner.setAttribute('width', plW - inset * 2); inner.setAttribute('height', plH - inset * 2);
+      // Small diamonds at each end of the plate.
+      const o = plW / 2 - inset - font * 0.45, oy = plH / 2, d = font * 0.17;
+      pl.querySelector('.pl-orn').setAttribute('d',
+        [-o, o].map(x => `M${x} ${oy - d}L${x + d} ${oy}L${x} ${oy + d}L${x - d} ${oy}Z`).join(''));
+      // Engraved name: a pale copy 1 unit lower reads as light catching the cut.
+      const maxW = plW - inset * 2 - font * 2;
+      $$('text', pl).forEach((t, k) => {
+        t.setAttribute('x', 0);
+        t.setAttribute('y', (plH / 2 + font * 0.36 + (k === 0 ? Math.max(0.8, font * 0.045) : 0)).toFixed(2));
+        t.setAttribute('font-size', font.toFixed(1));
+        t.setAttribute('letter-spacing', (font * 0.12).toFixed(2));
+        t.removeAttribute('textLength'); t.removeAttribute('lengthAdjust');
+        try { if (t.getComputedTextLength() > maxW) { t.setAttribute('textLength', maxW.toFixed(1)); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } } catch (err) { /* not rendered yet */ }
+      });
     });
   };
   layoutScene();

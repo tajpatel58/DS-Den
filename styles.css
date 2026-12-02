@@ -56,6 +56,13 @@ kbd{font:600 12px var(--text);border:1px solid var(--line);border-radius:4px;pad
 .puff{opacity:0;transform-box:fill-box;transform-origin:center}
 .dragon:hover .puff{animation:puff 1.4s ease-out infinite}
 .dragon:hover .puff.p2{animation-delay:.5s}
+/* dragon props: Greg's dog wags, Sushmita's mug steams */
+.wag{transform-box:fill-box;transform-origin:100% 100%;animation:wag .5s ease-in-out infinite alternate}
+.steam{transform-box:fill-box;transform-origin:center bottom;animation:steam 2.6s ease-out infinite}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 2.2s ease-in-out infinite}
+@keyframes twinkle{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0)}75%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(4px) scaleY(.7)}40%{opacity:.7}100%{opacity:0;transform:translateY(-8px) scaleY(1.1)}}
 @keyframes bob{to{transform:translateY(2.5px)}}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @keyframes puff{0%{opacity:.55;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(0,-34px) scale(2.2)}}

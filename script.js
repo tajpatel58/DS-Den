@@ -40,6 +40,7 @@
     <path d="M72 96 C44 64 14 22 -20 -16 C-18 20 -28 50 -36 78 C-20 70 -8 78 0 96 C8 86 20 88 30 104 C40 96 54 100 62 114 Z" fill="${c.dk}" stroke="#d6ad5c" stroke-opacity=".45" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M70 98 L-20 -16 M64 104 L-36 78 M66 106 L0 96 M66 110 L30 104" stroke="${c.body}" stroke-width="2" opacity=".8"/>`);
   const dragonFront = (c, i) => {
+    const f = FACES[i % FACES.length](c);
     let belly = '';
     for (let y = 132; y <= 194; y += 12) belly += `<path d="M${86 - (y - 120) / 12} ${y} Q100 ${y + 4} ${114 + (y - 120) / 12} ${y}" stroke="${c.dk}" stroke-width="1.5" fill="none" opacity=".35"/>`;
     const claws = (x, y) => [0, 1, 2].map(k => `<path d="M${x + k * 9} ${y} l3 7 l3 -7 z" fill="#efe8dc"/>`).join('');
@@ -56,6 +57,7 @@
       <path d="M74 110 C54 120 36 140 26 170" fill="none" stroke="${c.body}" stroke-width="15" stroke-linecap="round"/>
       <circle cx="24" cy="174" r="9" fill="${c.body}"/>
       ${claws(14, 178)}`)}
+    ${f.body || ''}
     <path d="M86 98 L91 50 L109 50 L114 98 Z" fill="${c.body}"/>
     <g class="tilt"><g class="head" style="animation-delay:${-i * 1.3}s">
       ${mirror(`
@@ -65,12 +67,137 @@
       <path d="M80 40 Q100 34 120 40 Q122 62 100 66 Q78 62 80 40 Z" fill="${c.belly}" opacity=".85"/>
       <ellipse cx="93" cy="52" rx="2.4" ry="1.7" fill="${c.dk}"/><ellipse cx="107" cy="52" rx="2.4" ry="1.7" fill="${c.dk}"/>
       <circle class="puff" cx="93" cy="46" r="4" fill="#c9bfae"/><circle class="puff p2" cx="107" cy="46" r="4" fill="#c9bfae"/>
-      ${mirror(`<path d="M77 13 L95 19" stroke="${c.dk}" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="88" cy="24" r="13" fill="url(#g-eyeglow)"/>`)}
-      <g class="eyes" style="animation-delay:${1.2 + i * 1.7}s">
-        ${mirror(`<ellipse cx="88" cy="24" rx="6.5" ry="4.6" fill="#ffd36a"/><ellipse cx="88" cy="24" rx="1.6" ry="4" fill="#1a0f05"/>`)}
-      </g>
+      ${mirror(`<circle cx="88" cy="24" r="13" fill="url(#g-eyeglow)"/>`)}
+      ${f.brows}${f.eyes ? `<g class="eyes" style="animation-delay:${1.2 + i * 1.7}s">${f.eyes}</g>` : ''}${f.shades || ''}${f.mouth}
+      ${f.hat || ''}
     </g></g>`;
+  };
+  // Each Dragon gets their own face and a few props that say something about them.
+  // Eyes sit at (88,24) and (112,24); the mouth goes under the nostrils (y≈60).
+  // `body` is drawn over the torso and lap, `hat` on top of the head.
+  const EYE = '#ffd36a', PUPIL = '#1a0f05', MOUTH = '#2a0f08';
+  const FACES = [
+    // Vanshita, new parent: eye bags for days, gazing lovingly at the baby dragon on her lap.
+    c => ({
+      brows: mirror(`<path d="M78 15 Q86 9 95 12" stroke="${c.dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
+      eyes: mirror(`<ellipse cx="88" cy="25" rx="6.5" ry="4.4" fill="${EYE}"/><ellipse cx="88" cy="27" rx="1.6" ry="2.4" fill="${PUPIL}"/>
+        <path d="M81.5 24 A6.5 4.4 0 0 1 94.5 24 Z" fill="${c.body}"/>
+        <path d="M81.5 24 L94.5 24" stroke="${c.dk}" stroke-width="1.6" stroke-linecap="round"/>`),
+      mouth: `${mirror(`<path d="M82 31 Q88 35 94 31 M83 34 Q88 37.5 93 34" stroke="${c.dk}" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>`)}
+        <path d="M87 57 Q100 67 113 57" stroke="${MOUTH}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+      body: `
+        <path d="M84 196 Q100 178 116 196" fill="${c.dk}" opacity=".35"/>
+        ${mirror(`<path d="M90 186 l-9 -8 l2 10 z" fill="${c.dk}"/>`)}
+        <ellipse cx="100" cy="200" rx="14" ry="15" fill="${c.body}"/>
+        <ellipse cx="100" cy="203" rx="8" ry="10" fill="${c.belly}"/>
+        <path d="M89 188 Q100 196 111 188 L108 198 Q100 202 92 198 Z" fill="#fff4f0" stroke="#e7b3c0" stroke-width="1"/>
+        ${mirror(`<path d="M92 166 l-3 -6 l6 3 z" fill="url(#g-brass)"/>`)}
+        <circle cx="100" cy="174" r="12.5" fill="${c.body}"/>
+        <ellipse cx="100" cy="180" rx="7" ry="5" fill="${c.belly}"/>
+        ${mirror(`<circle cx="95" cy="172" r="3.6" fill="${EYE}"/><circle cx="95.4" cy="172.4" r="2" fill="${PUPIL}"/><circle cx="94.4" cy="171.2" r=".8" fill="#fff"/>`)}
+        <circle cx="100" cy="182" r="3.4" fill="#8fd0e8" stroke="#4d9ab8" stroke-width="1"/>
+        <circle cx="100" cy="182" r="1.3" fill="#4d9ab8"/>`
+    }),
+    // Taj, the unimpressed (and newly married): heavy lids, flat mouth, blowing a bubble of gum.
+    c => ({
+      brows: mirror(`<path d="M78 14 L96 15" stroke="${c.dk}" stroke-width="3.5" stroke-linecap="round"/>`),
+      eyes: mirror(`<ellipse cx="88" cy="24" rx="6.5" ry="4.6" fill="${EYE}"/><ellipse cx="88" cy="26" rx="1.6" ry="2.6" fill="${PUPIL}"/>
+        <path d="M81.5 24.6 A6.5 4.6 0 0 1 94.5 24.6 Z" fill="${c.body}"/>
+        <path d="M81.5 24.6 L94.5 24.6" stroke="${c.dk}" stroke-width="1.8" stroke-linecap="round"/>`),
+      mouth: `<path d="M89 61 Q94.5 59.5 100 61 T110 61" stroke="${MOUTH}" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="116" cy="62" r="7" fill="#f29bc0" stroke="#c96a93" stroke-width="1"/>
+        <ellipse cx="113.5" cy="59.5" rx="2" ry="1.3" fill="#fff" opacity=".7"/>`,
+      // Just married: a wedding ring with a big sparkly diamond on his middle claw.
+      body: `<g transform="translate(174 181) scale(1.6) translate(-174 -181)">
+        <path d="M170.5 180.5 Q174 183 177.5 180.5" stroke="url(#g-brass)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M174 170 l4 4.5 l-4 5 l-4 -5 z" fill="#dff4ff" stroke="#8fc7e0" stroke-width=".8"/>
+        <path d="M170 174.5 l8 0 M174 170 l0 9.5" stroke="#fff" stroke-width=".6" opacity=".8"/>
+        <path class="twinkle" d="M181 166 l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1 z" fill="#fff"/></g>`
+    }),
+    // Greg, the farmer: straw hat with a chicken on it, wheat stalk in his grin, his dog on his lap.
+    c => ({
+      brows: mirror(`<path d="M78 12 Q86 6 95 10" stroke="${c.dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
+      eyes: mirror(`<ellipse cx="88" cy="24" rx="6.5" ry="5" fill="${EYE}"/><ellipse cx="88" cy="24" rx="1.6" ry="4" fill="${PUPIL}"/>`),
+      mouth: `<path d="M87 56 Q100 66 113 56" stroke="${MOUTH}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M109 59 L136 46" stroke="#e2c26a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M134 47 l4 -5 M134 47 l6 1 M130 49 l3 -5 M130 49 l5 1.5" stroke="#e2c26a" stroke-width="1.6" stroke-linecap="round"/>`,
+      hat: `
+        <path d="M80 -2 Q80 -26 100 -27 Q120 -26 120 -2 Z" fill="#e6c46e"/>
+        <path d="M80.5 -8 L119.5 -8 L120 -2 L80 -2 Z" fill="#8a3b2a"/>
+        <ellipse cx="100" cy="-1" rx="38" ry="7" fill="#d9b45a" stroke="#a88434" stroke-width="1.2"/>
+        <path d="M85 -18 l30 0 M83 -12 l34 0" stroke="#c9a24c" stroke-width="1" opacity=".7"/>
+        <path d="M95 -30 l3 -7 l2 6 l3 -6 l2 7 z" fill="#d8342c"/>
+        <ellipse cx="102" cy="-31" rx="11" ry="8" fill="#f6f1e6"/>
+        <path d="M92 -33 Q86 -38 89 -28 Z" fill="#e8e0cf"/>
+        <circle cx="110" cy="-39" r="5.5" fill="#f6f1e6"/>
+        <path d="M108 -45 q1.5 -4 3 0 q1.5 -4 3 0 z" fill="#d8342c"/>
+        <path d="M115 -39.5 l5 1.5 l-5 1.5 z" fill="#f0a030"/>
+        <path d="M112 -36 q1.5 3.5 -.5 4.5" fill="#d8342c"/>
+        <circle cx="111.8" cy="-40.5" r="1.1" fill="${PUPIL}"/>
+        <path d="M101 -23 l0 5 M105 -23 l0 5" stroke="#f0a030" stroke-width="1.4"/>`,
+      body: `<g transform="translate(115 -84) scale(.95)">
+        <path d="M-30 290 Q-44 280 -46 266" stroke="#9a6532" stroke-width="5" fill="none" stroke-linecap="round" class="wag"/>
+        <ellipse cx="-18" cy="282" rx="15" ry="18" fill="#b37a40"/>
+        <ellipse cx="-14" cy="287" rx="7" ry="11" fill="#f0dcc0"/>
+        <ellipse cx="-27" cy="298" rx="7" ry="3.5" fill="#9a6532"/><ellipse cx="-8" cy="298" rx="6" ry="3.5" fill="#b37a40"/>
+        <circle cx="-14" cy="256" r="12" fill="#b37a40"/>
+        <path d="M-25 250 Q-34 254 -29 268 Q-23 264 -22 252 Z" fill="#7a4a22"/>
+        <path d="M-3 250 Q6 254 1 268 Q-5 264 -6 252 Z" fill="#7a4a22"/>
+        <ellipse cx="-12" cy="262" rx="7" ry="5" fill="#f0dcc0"/>
+        <ellipse cx="-12" cy="259" rx="2.4" ry="1.8" fill="${PUPIL}"/>
+        <circle cx="-18" cy="252" r="1.8" fill="${PUPIL}"/><circle cx="-7" cy="252" r="1.8" fill="${PUPIL}"/>
+        <path d="M-14 266 q2 7 5 0 z" fill="#e8667a"/>
+        <path d="M-28 270 Q-14 276 1 270" stroke="#c0392b" stroke-width="3" fill="none"/>
+        <circle cx="-13" cy="274" r="2.2" fill="url(#g-brass)"/></g>`
+    }),
+    // Sushmita, the boss: shades on, one brow raised, power tie and a #1 BOSS mug.
+    c => ({
+      brows: `<path d="M78 6 Q86 0 95 5" stroke="${c.dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M105 12 Q113 11 122 13" stroke="${c.dk}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+      eyes: '',
+      shades: `<path d="M77 17 L98 17 Q98 32 88 32 Q78 32 77 17 Z M102 17 L123 17 Q122 32 112 32 Q102 32 102 17 Z" fill="#121212" stroke="#d6ad5c" stroke-width="1.2"/>
+        <path d="M98 19 L102 19" stroke="#d6ad5c" stroke-width="2"/>
+        <path d="M70 18 L77 18 M123 18 L130 18" stroke="#121212" stroke-width="2"/>
+        <path d="M81 20 l5 0 l-6 6 z M106 20 l5 0 l-6 6 z" fill="#fff" opacity=".45"/>`,
+      mouth: `<path d="M88 59 Q101 62 112 55" stroke="${MOUTH}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M106 58 l2 3.6 l2 -4.4 z" fill="#efe8dc"/>`,
+      body: `
+        <path d="M93 104 L107 104 L104 112 L96 112 Z" fill="#b8282e"/>
+        <path d="M96 112 L104 112 L108 158 L100 168 L92 158 Z" fill="#c9343a"/>
+        <path d="M95 125 l10 -6 M94 139 l12 -7 M93 153 l14 -8" stroke="#e6c46e" stroke-width="2" opacity=".8"/>
+        <path d="M86 98 L100 108 L114 98" stroke="#efe8dc" stroke-width="4" fill="none" stroke-linejoin="round"/>
+        <g transform="translate(0 -9)">
+        <path d="M166 146 L186 146 L184 172 L168 172 Z" fill="#f4efe6" stroke="#b8a98e" stroke-width="1"/>
+        <path d="M186 151 Q195 152 194 159 Q193 166 185 166" stroke="#f4efe6" stroke-width="3" fill="none"/>
+        <text x="176" y="157" text-anchor="middle" font-size="6.5" font-weight="800" font-family="Manrope, sans-serif" fill="#b8282e">#1</text>
+        <text x="176" y="166" text-anchor="middle" font-size="6" font-weight="800" font-family="Manrope, sans-serif" fill="#3a2508">BOSS</text>
+        <path class="steam" d="M172 140 q-3 -5 0 -10 q3 -5 0 -10" stroke="#c9bfae" stroke-width="1.6" fill="none"/>
+        </g>
+        <circle cx="176" cy="174" r="9" fill="${c.body}"/>`
+    })
+  ];
+  // A little side table next to each chair with the Dragon's cash piled on it, like on the show.
+  // Drawn in chair coordinates to the right of the tail (x≈206–262), standing on the floor at y=300.
+  const bundle = (x, y) => `
+    <path d="M${x} ${y} l4 -3 l24 0 l-4 3 z" fill="#a9cf8e"/>
+    <rect x="${x}" y="${y}" width="24" height="6" fill="#6f9a5a"/>
+    <path d="M${x + 24} ${y} l4 -3 l0 6 l-4 3 z" fill="#557a44"/>
+    <path d="M${x + 1} ${y + 2} h22 M${x + 1} ${y + 4} h22" stroke="#4e7040" stroke-width=".6" opacity=".7"/>
+    <rect x="${x + 9}" y="${y}" width="6" height="6" fill="#efe3c4"/>
+    <path d="M${x + 13} ${y - 3} l4 0 l-4 3 l-4 0 z" fill="#f6edd6"/>`;
+  const STACKS = [[4, 3], [1, 0], [5, 2], [6, 4]];   // bundles per stack, one pair per Dragon (Taj spent his on the wedding)
+  const cashTable = i => {
+    const [a, b] = STACKS[i % STACKS.length];
+    const pile = (x, n) => Array.from({ length: n }, (_, k) => bundle(x + (k % 2), 220 - 6 * (k + 1))).join('');
+    return `
+    <g class="cash-table">
+      <ellipse cx="234" cy="300" rx="22" ry="4" fill="#000" opacity=".45"/>
+      <path d="M222 300 Q234 294 246 300 Z" fill="#1d150f"/>
+      <rect x="231" y="226" width="6" height="72" fill="#2a1d13"/>
+      <path d="M204 222 L264 222 L262 228 L206 228 Z" fill="#2a1d13"/>
+      <ellipse cx="234" cy="222" rx="30" ry="5" fill="#3a2a1c" stroke="#d6ad5c" stroke-opacity=".55" stroke-width="1.2"/>
+      ${pile(207, a)}${pile(232, b)}
+    </g>`;
   };
   const sceneSvg = $('.scene');
   const dragonsEl = $('#dragons');
@@ -78,7 +205,7 @@
     <g class="dragon">
       <polygon class="beam" style="animation-delay:${0.2 + i * 0.2}s" fill="url(#g-beam)"/>
       <ellipse class="pool" fill="url(#g-pool)"/>
-      <g class="seat" style="animation-delay:${0.4 + i * 0.15}s"><g class="place"><g class="lift">${dragonBack(HIDES[i % HIDES.length])}<use href="#chair"/>${dragonFront(HIDES[i % HIDES.length], i)}</g></g></g>
+      <g class="seat" style="animation-delay:${0.4 + i * 0.15}s"><g class="place">${cashTable(i)}<g class="lift">${dragonBack(HIDES[i % HIDES.length])}<use href="#chair"/>${dragonFront(HIDES[i % HIDES.length], i)}</g></g></g>
       <g class="plaque" style="--d:${1.5 + i * 0.45}s">
         <ellipse class="pl-shadow" fill="#000" opacity=".55"/>
         <rect class="pl-face" rx="3" fill="url(#g-brass)" stroke="#6e4f1c" stroke-width="1"/>
